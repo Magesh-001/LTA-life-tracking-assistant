@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-primary: #7655F5;
+    --brand-secondary: #A78BFA;
+    --brand-accent: #C4B5FD;
+    --brand-background: #FFFFFF;
+    --brand-surface: #F8F8FC;
+    --brand-text: #17172A;
+    --brand-text-secondary: #77778A;
+    --outline-variant: #E2E0F6;
+  }
+
+  body {
+    background-color: var(--brand-background);
+    color: var(--brand-text);
+    font-family: 'Instrument Sans', sans-serif;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F8FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E2E0F6;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C4B5FD;
+}
+
+/* Typography tokens from Stitch Design System */
+.text-display-lg {
+  font-family: 'Alata', sans-serif;
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.5px;
+}
+
+.text-headline-lg {
+  font-family: 'Alata', sans-serif;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.25px;
+}
+
+.text-headline-md {
+  font-family: 'Alata', sans-serif;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.text-headline-sm {
+  font-family: 'Alata', sans-serif;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.text-title-lg {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.text-title-md {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.text-title-sm {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.text-body-lg {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.text-body-md {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.text-body-sm {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.text-label-lg {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.text-label-md {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.text-label-sm {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+}
+
+.text-mono-lg {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  font-feature-settings: 'tnum' on, 'lnum' on;
+}
+
+.text-mono-md {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  font-feature-settings: 'tnum' on, 'lnum' on;
+}
+
+.tabular-nums {
+  font-feature-settings: 'tnum' on, 'lnum' on;
+}
