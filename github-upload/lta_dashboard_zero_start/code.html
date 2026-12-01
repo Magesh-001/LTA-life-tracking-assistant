@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LTA — Dashboard (Zero-Start)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#7655F5',
+        'brand-secondary': '#A78BFA',
+        'brand-accent': '#C4B5FD',
+        'brand-background': '#FFFFFF',
+        'brand-surface': '#F8F8FC',
+        'brand-text': '#17172A',
+        'brand-text-secondary': '#77778A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91A24',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410004',
+        'light-primary': '#7655F5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4EEFF',
+        'light-on-primary-container': '#4918C8',
+        'light-secondary': '#A78BFA',
+        'light-on-secondary': '#17172A',
+        'light-secondary-container': '#F5EEFF',
+        'light-on-secondary-container': '#381385',
+        'light-accent': '#C4B5FD',
+        'light-on-accent': '#17172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F8F8FC',
+        'light-surface-container': '#F1EFFF',
+        'light-surface-container-high': '#E6DEFF',
+        'light-on-surface': '#17172A',
+        'light-on-surface-variant': '#5D5D6F',
+        'light-outline': '#C5C4DA',
+        'light-outline-variant': '#E2E0F6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="lta-sidebar" class="hidden lg:flex min-h-[1024px] w-64 shrink-0 bg-light-surface-container-low border-r border-light-outline-variant flex-col justify-between transition-all duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-md p-gutter-md">
+        <!-- Brand Header + Collapse Toggle -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <a href="#" class="flex items-center gap-gutter-sm">
+            <svg width="32" height="32" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="ltaSidebarGrad" x1="8" y1="48" x2="48" y2="8" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7655F5"></stop>
+                  <stop offset="100%" stop-color="#A78BFA"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M14 44C14 26.3269 26.3269 14 44 14C44 31.6731 31.6731 44 14 44Z" fill="url(#ltaSidebarGrad)" fill-opacity="0.2"></path>
+              <path d="M16 42C16 27.6406 27.6406 16 42 16" stroke="url(#ltaSidebarGrad)" stroke-width="4.5" stroke-linecap="round"></path>
+              <path d="M16 42C24.8366 42 32 34.8366 32 26" stroke="#7655F5" stroke-width="4.5" stroke-linecap="round"></path>
+              <path d="M43 9L44.6 13.4L49 15L44.6 16.6L43 21L41.4 16.6L37 15L41.4 13.4L43 9Z" fill="#7655F5"></path>
+            </svg>
+            <span data-design-text-token="headline-sm" class="sidebar-label font-headline text-headline-sm text-light-on-surface">LTA</span>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-md">
+          <!-- OVERVIEW -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Overview</span>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md bg-light-primary-container text-light-on-primary-container">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">My Day</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Calendar</span>
+            </a>
+          </div>
+
+          <!-- PRODUCTIVITY -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Productivity</span>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Tasks</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Projects</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">timer</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Time Tracker</span>
+            </a>
+          </div>
+
+          <!-- PERSONAL GROWTH -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Personal Growth</span>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">repeat</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Habits</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Goals</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Journal</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Learning Tracker</span>
+            </a>
+          </div>
+
+          <!-- WELLNESS -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Wellness</span>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fitness_center</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Fitness</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bedtime</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Sleep Tracker</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Nutrition</span>
+            </a>
+          </div>
+
+          <!-- MANAGEMENT -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Management</span>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Finance</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sticky_note_2</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Notes</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Reminders</span>
+            </a>
+          </div>
+
+          <!-- INTELLIGENCE -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Intelligence</span>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Analytics</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">AI Insights</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Reports</span>
+            </a>
+          </div>
+
+          <!-- PERSONAL -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="sidebar-label px-gutter-sm font-body text-label-sm text-light-on-surface-variant uppercase tracking-wider">Personal</span>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">emoji_events</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Achievements</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Archive</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Profile</span>
+            </a>
+            <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-body text-label-lg">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-light-outline-variant flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-body text-label-md">AM</span>
+        </div>
+        <div class="sidebar-label flex flex-col">
+          <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Alex Mercer</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Zero-Start Account</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Sticky Header -->
+      <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-1 max-w-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-title-md text-light-on-surface-variant pointer-events-none">search</span>
+            <input type="search" placeholder="Search trackers, tasks, or notes..." class="w-full pl-10 pr-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+          </label>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </button>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:opacity-90 transition-opacity duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">New Tracker</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1400px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Greeting & Daily Progress Ring -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-2 flex flex-col justify-between gap-gutter-md p-gutter-xl rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-primary tabular-nums">Monday, November 30, 2026</span>
+              <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Good morning, Alex</h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">Your journey starts here. Every great future begins with one step.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:opacity-90 transition-opacity duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Create Your First Tracker</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Add Task</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">repeat</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Add Habit</span>
+              </button>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">flag</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Add Goal</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Progress Circular Indicator (0%) -->
+          <article data-component-id="card-progress" data-component-type="card" data-component-variant="elevated" class="flex flex-col items-center justify-center gap-gutter-md p-gutter-xl rounded-xl bg-light-surface border border-light-outline-variant">
+            <div class="relative w-32 h-32 flex items-center justify-center">
+              <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#E2E0F6" stroke-width="10"></circle>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#7655F5" stroke-width="10" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">0%</span>
+                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Daily</span>
+              </div>
+            </div>
+            <div class="text-center flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Daily Progress</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Activates once you create and log your first tracker.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 5 Core Zero-Start Metric Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface-variant">Tasks</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary-container text-light-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">0</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">scheduled</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface-variant">Habits</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary-container text-light-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">repeat</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">0</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">active</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface-variant">Goals</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary-container text-light-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">0</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">in progress</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface-variant">Study</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary-container text-light-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">0h</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">logged</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col justify-between gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-xs">
+              <h3 data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface-variant">Fitness</h3>
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary-container text-light-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fitness_center</span>
+              </span>
+            </header>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">0</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">activities</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Weekly Activity Chart & Upcoming Reminders (Zero-Start Empty States) -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="lg:col-span-2 h-full flex flex-col justify-between gap-gutter-md p-gutter-xl rounded-xl bg-light-surface border border-light-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Weekly Activity</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recorded sessions across all active trackers</p>
+              </div>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container shrink-0">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">0 sessions</span>
+              </span>
+            </header>
+
+            <!-- Zero-baseline 7-day bar chart -->
+            <div class="flex flex-col gap-gutter-sm py-gutter-lg">
+              <div class="grid grid-cols-7 gap-gutter-sm items-end h-32 border-b border-light-outline-variant pb-gutter-xs">
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full max-w-[32px] h-1 rounded-full bg-light-outline-variant"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full max-w-[32px] h-1 rounded-full bg-light-outline-variant"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full max-w-[32px] h-1 rounded-full bg-light-outline-variant"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full max-w-[32px] h-1 rounded-full bg-light-outline-variant"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full max-w-[32px] h-1 rounded-full bg-light-outline-variant"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full max-w-[32px] h-1 rounded-full bg-light-outline-variant"></div></div>
+                <div class="flex flex-col items-center justify-end h-full"><div class="w-full max-w-[32px] h-1 rounded-full bg-light-outline-variant"></div></div>
+              </div>
+              <div class="grid grid-cols-7 gap-gutter-sm text-center">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Mon</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Tue</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Wed</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Thu</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Fri</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Sat</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Sun</span>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Activity bars populate automatically from your real completed logs.</p>
+          </article>
+
+          <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-xl rounded-xl bg-light-surface border border-light-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Upcoming Reminders</h2>
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">notifications_none</span>
+            </header>
+            <div class="flex-1 flex flex-col items-center justify-center text-center gap-gutter-sm py-gutter-lg">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">alarm_add</span>
+              </span>
+              <p data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">No reminders scheduled</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Attach smart reminders when you set up your first tracker.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Life Progress Overview & Recent Activities (Zero-Start) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-xl rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Life Progress Overview</h2>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">0%</span>
+            </header>
+            <div class="flex flex-col items-center justify-center text-center gap-gutter-sm py-gutter-lg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No active life domains yet. Productivity, Wellness, and Growth metrics appear here once activated.</p>
+            </div>
+          </article>
+
+          <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-xl rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Recent Activities</h2>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">History</span>
+            </header>
+            <div class="flex flex-col items-center justify-center text-center gap-gutter-sm py-gutter-lg">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Your activity timeline is empty. Every completed task, habit, or session will be recorded here.</p>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('lta-sidebar');
+      if (!toggle || !sidebar) return;
+      toggle.addEventListener('click', function () {
+        const collapsed = sidebar.classList.toggle('w-20');
+        sidebar.classList.toggle('w-64', !collapsed);
+        sidebar.querySelectorAll('.sidebar-label').forEach(function (el) {
+          el.classList.toggle('hidden', collapsed);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

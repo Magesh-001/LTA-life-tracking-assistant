@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LTA — Brand Identity &amp; Logo System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-primary': '#7655F5',
+        'brand-secondary': '#A78BFA',
+        'brand-accent': '#C4B5FD',
+        'brand-background': '#FFFFFF',
+        'brand-surface': '#F8F8FC',
+        'brand-text': '#17172A',
+        'brand-text-secondary': '#77778A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#B91A24',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410004',
+        'light-primary': '#7655F5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4EEFF',
+        'light-on-primary-container': '#4918C8',
+        'light-secondary': '#A78BFA',
+        'light-on-secondary': '#17172A',
+        'light-secondary-container': '#F5EEFF',
+        'light-on-secondary-container': '#381385',
+        'light-accent': '#C4B5FD',
+        'light-on-accent': '#17172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F8F8FC',
+        'light-surface-container': '#F1EFFF',
+        'light-surface-container-high': '#E6DEFF',
+        'light-on-surface': '#17172A',
+        'light-on-surface-variant': '#5D5D6F',
+        'light-outline': '#C5C4DA',
+        'light-outline-variant': '#E2E0F6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-gutter-xl">
+  <div class="max-w-5xl mx-auto flex flex-col gap-gutter-xl">
+
+    <header class="flex flex-col gap-gutter-xs border-b border-light-outline-variant pb-gutter-lg">
+      <span data-design-text-token="label-md" class="font-body text-label-md text-light-primary uppercase tracking-wider">Brand Identity System</span>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">LTA — Life Tracking Assistant</h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">“Design Your Days. Build Your Future.”</p>
+    </header>
+
+    <!-- Primary Horizontal & App Icon -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+      <div class="md:col-span-2 flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Main Horizontal Logo (Light Surface)</span>
+        <div class="flex items-center gap-gutter-md py-gutter-md">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LTA Logo Mark">
+            <defs>
+              <linearGradient id="ltaGradMain" x1="8" y1="48" x2="48" y2="8" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7655F5"></stop>
+                <stop offset="60%" stop-color="#A78BFA"></stop>
+                <stop offset="100%" stop-color="#C4B5FD"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M14 44C14 26.3269 26.3269 14 44 14C44 31.6731 31.6731 44 14 44Z" fill="url(#ltaGradMain)" fill-opacity="0.22"></path>
+            <path d="M16 42C16 27.6406 27.6406 16 42 16" stroke="url(#ltaGradMain)" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M16 42C24.8366 42 32 34.8366 32 26" stroke="#7655F5" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M43 9L44.6 13.4L49 15L44.6 16.6L43 21L41.4 16.6L37 15L41.4 13.4L43 9Z" fill="#7655F5"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tracking-tight leading-none">LTA</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant mt-1">Life Tracking Assistant</span>
+          </div>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Abstract dual-arc leaf symbol paired with a 4-point progress spark.</p>
+      </div>
+
+      <div class="flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">App Icon &amp; Favicon</span>
+        <div class="flex items-center gap-gutter-lg py-gutter-md">
+          <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-brand-primary to-brand-secondary flex items-center justify-center shadow-md">
+            <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LTA App Icon">
+              <path d="M14 44C14 26.3269 26.3269 14 44 14C44 31.6731 31.6731 44 14 44Z" fill="#FFFFFF" fill-opacity="0.22"></path>
+              <path d="M16 42C16 27.6406 27.6406 16 42 16" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"></path>
+              <path d="M16 42C24.8366 42 32 34.8366 32 26" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"></path>
+              <path d="M43 9L44.6 13.4L49 15L44.6 16.6L43 21L41.4 16.6L37 15L41.4 13.4L43 9Z" fill="#FFFFFF"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded-md bg-brand-primary flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Favicon 32px">
+                  <path d="M16 42C16 27.6406 27.6406 16 42 16" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"></path>
+                  <path d="M16 42C24.8366 42 32 34.8366 32 26" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"></path>
+                  <path d="M43 9L44.6 13.4L49 15L44.6 16.6L43 21L41.4 16.6L37 15L41.4 13.4L43 9Z" fill="#FFFFFF"></path>
+                </svg>
+              </div>
+              <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant">32px</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-5 h-5 rounded-sm bg-brand-primary flex items-center justify-center">
+                <svg width="14" height="14" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Favicon 16px">
+                  <path d="M16 42C16 27.6406 27.6406 16 42 16" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"></path>
+                  <path d="M43 9L44.6 13.4L49 15L44.6 16.6L43 21L41.4 16.6L37 15L41.4 13.4L43 9Z" fill="#FFFFFF"></path>
+                </svg>
+              </div>
+              <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant">16px</span>
+            </div>
+          </div>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Legible at 16px favicon scale.</p>
+      </div>
+    </section>
+
+    <!-- Monochrome, Dark & Light Variations -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+      <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-xl bg-light-surface border border-light-outline-variant">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Light Background Lockup</span>
+        <div class="flex items-center gap-gutter-sm py-gutter-sm">
+          <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 42C16 27.6406 27.6406 16 42 16" stroke="#7655F5" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M16 42C24.8366 42 32 34.8366 32 26" stroke="#A78BFA" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M43 9L44.6 13.4L49 15L44.6 16.6L43 21L41.4 16.6L37 15L41.4 13.4L43 9Z" fill="#7655F5"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-brand-text">LTA</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-xl bg-brand-text text-light-on-primary">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-brand-accent">Dark Background Lockup</span>
+        <div class="flex items-center gap-gutter-sm py-gutter-sm">
+          <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 42C16 27.6406 27.6406 16 42 16" stroke="#A78BFA" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M16 42C24.8366 42 32 34.8366 32 26" stroke="#C4B5FD" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M43 9L44.6 13.4L49 15L44.6 16.6L43 21L41.4 16.6L37 15L41.4 13.4L43 9Z" fill="#FFFFFF"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-brand-background">LTA</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Monochrome Lockup</span>
+        <div class="flex items-center gap-gutter-sm py-gutter-sm text-brand-text">
+          <svg width="36" height="36" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 42C16 27.6406 27.6406 16 42 16" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M16 42C24.8366 42 32 34.8366 32 26" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M43 9L44.6 13.4L49 15L44.6 16.6L43 21L41.4 16.6L37 15L41.4 13.4L43 9Z" fill="currentColor"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-brand-text">LTA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Color Tokens -->
+    <section class="flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Core Brand Palette</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs p-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface">
+          <div class="h-12 rounded-md bg-brand-primary"></div>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">Primary</span>
+          <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant">#7655F5</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs p-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface">
+          <div class="h-12 rounded-md bg-brand-secondary"></div>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">Secondary</span>
+          <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant">#A78BFA</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs p-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface">
+          <div class="h-12 rounded-md bg-brand-accent"></div>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">Accent</span>
+          <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant">#C4B5FD</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs p-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface">
+          <div class="h-12 rounded-md bg-brand-background border border-light-outline-variant"></div>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">Background</span>
+          <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant">#FFFFFF</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs p-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface">
+          <div class="h-12 rounded-md bg-brand-surface border border-light-outline-variant"></div>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">Surface</span>
+          <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant">#F8F8FC</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs p-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface">
+          <div class="h-12 rounded-md bg-brand-text"></div>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">Text</span>
+          <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant">#17172A</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs p-gutter-sm rounded-lg border border-light-outline-variant bg-light-surface">
+          <div class="h-12 rounded-md bg-brand-text-secondary"></div>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">Secondary Text</span>
+          <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant">#77778A</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+
+</body></html>
